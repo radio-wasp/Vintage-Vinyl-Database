@@ -1,0 +1,900 @@
+/* =========================================================
+   Vintage Vinyl Database — Authentic 1980s/90s MS-DOS TUI
+   ========================================================= */
+
+:root {
+  --dos-blue: #000080;
+  --dos-blue-bright: #0000aa;
+  --dos-blue-dark: #000055;
+  --dos-black: #000000;
+  --dos-white: #f0f0f0;
+  --dos-gray: #b0b8c8;
+  --dos-cyan: #00ffff;
+  --dos-yellow: #ffff00;
+  --dos-green: #00ff00;
+  --dos-red: #8b0000;
+  --dos-red-bright: #ff4444;
+  --dos-win-bar: #3a4f41;
+  --dos-font: 'IBM Plex Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #08080c;
+  color: var(--dos-white);
+  font-family: var(--dos-font);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Outer DOS Window Frame */
+.crt-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  border: 2px solid #555;
+  background: var(--dos-blue);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Classic Windows/DOS Console Bar */
+.dos-window-bar {
+  background: var(--dos-win-bar);
+  color: #ffffff;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  border-bottom: 1px solid #222;
+  user-select: none;
+}
+
+.dos-icon {
+  display: inline-block;
+  background: #000;
+  color: var(--dos-white);
+  padding: 0 4px;
+  margin-right: 6px;
+  border: 1px solid #888;
+  font-size: 11px;
+}
+
+.dos-window-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.dos-win-btn {
+  background: #1f2b23;
+  color: #e0e0e0;
+  border: 1px solid #888;
+  font-family: var(--dos-font);
+  font-size: 11px;
+  padding: 1px 7px;
+  cursor: pointer;
+}
+
+.dos-win-btn:hover {
+  background: var(--dos-cyan);
+  color: #000;
+}
+
+/* Main Blue Screen Canvas */
+.dos-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--dos-blue);
+  padding: 10px 14px 10px;
+  overflow: hidden;
+}
+
+/* Top Full-Width Double-Bordered Header Bar */
+.dos-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 3px double var(--dos-white);
+  padding: 6px 14px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  background: var(--dos-blue);
+  flex-shrink: 0;
+}
+
+.dos-header-left {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dos-header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dos-header-sep {
+  color: var(--dos-gray);
+}
+
+/* Scrollable Screen Body */
+.dos-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dos-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   STARTUP MENU & LOGO BANNER
+   ========================================================= */
+
+.dos-banner-box {
+  margin: 4px auto 20px;
+  border: 2px solid var(--dos-white);
+  padding: 4px 12px;
+  min-width: 390px;
+  max-width: 95%;
+  text-align: center;
+}
+
+.dos-banner-inner {
+  background: var(--dos-black);
+  color: var(--dos-cyan);
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dos-logo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+
+.dos-logo-slot img {
+  max-height: 84px;
+  max-width: 380px;
+  object-fit: contain;
+  display: block;
+}
+
+.dos-logo-placeholder {
+  border: 1px dashed var(--dos-cyan);
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--dos-cyan);
+}
+
+.dos-banner-sub {
+  margin-top: 2px;
+}
+
+.dos-logo-upload-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dos-logo-preview {
+  width: 140px;
+  height: 64px;
+  border: 1px solid var(--dos-white);
+  background: var(--dos-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dos-logo-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.dos-logo-upload-controls {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dos-menu-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 4px 0 22px;
+}
+
+.dos-side-box {
+  border: 3px double var(--dos-white);
+  padding: 12px 16px;
+  min-width: 155px;
+  text-align: center;
+  background: var(--dos-blue);
+  color: var(--dos-white);
+  font-family: var(--dos-font);
+  font-size: 15px;
+}
+
+.dos-side-btn {
+  cursor: pointer;
+}
+
+.dos-side-btn:hover {
+  border-color: var(--dos-yellow);
+  color: var(--dos-yellow);
+}
+
+.dos-side-divider {
+  color: var(--dos-gray);
+  margin: 4px 0;
+}
+
+.dos-side-stat {
+  font-size: 13px;
+  color: var(--dos-cyan);
+}
+
+.dos-menu-box {
+  border: 2px solid var(--dos-white);
+  padding: 14px 22px;
+  min-width: 430px;
+  max-width: 100%;
+  background: var(--dos-blue);
+}
+
+.dos-menu-item {
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 16px;
+  color: var(--dos-white);
+  transition: none;
+}
+
+.dos-menu-item:hover {
+  color: var(--dos-cyan);
+}
+
+.dos-menu-item.active {
+  color: var(--dos-yellow);
+  font-weight: 700;
+}
+
+.dos-menu-num {
+  display: inline-block;
+  width: 22px;
+  color: inherit;
+}
+
+.dos-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+.dos-choice-box {
+  width: 68px;
+  height: 36px;
+  text-align: center;
+  background: var(--dos-blue-dark);
+  border: 2px solid var(--dos-white);
+  color: var(--dos-green);
+  font-family: var(--dos-font);
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+}
+
+.dos-choice-box:focus {
+  border-color: var(--dos-yellow);
+  background: var(--dos-black);
+}
+
+/* =========================================================
+   LOGIN SCREEN
+   ========================================================= */
+
+.dos-login-box {
+  margin: 12px auto;
+  border: 3px double var(--dos-white);
+  padding: 20px 26px;
+  width: 100%;
+  max-width: 560px;
+  background: var(--dos-blue);
+}
+
+.dos-box-title {
+  color: var(--dos-yellow);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
+}
+
+.dos-text-center {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dos-form-inline-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dos-hint-dim {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--dos-gray);
+  text-align: center;
+}
+
+.dos-error-line {
+  margin-top: 12px;
+  background: var(--dos-red);
+  color: #ffffff;
+  padding: 5px 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* =========================================================
+   SUB-VIEWS, PANELS, FORMS, BUTTONS
+   ========================================================= */
+
+.dos-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--dos-white);
+  margin-bottom: 10px;
+}
+
+.dos-cyan-title {
+  background: var(--dos-black);
+  color: var(--dos-cyan);
+  padding: 3px 10px;
+  font-weight: 700;
+  border: 1px solid var(--dos-white);
+}
+
+.dos-sub-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dos-panel {
+  border: 2px solid var(--dos-white);
+  padding: 10px 12px;
+  background: var(--dos-blue);
+}
+
+.dos-panel-title {
+  color: var(--dos-yellow);
+  font-weight: 700;
+  border-bottom: 1px solid var(--dos-white);
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.dos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--dos-white);
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  background: var(--dos-blue-dark);
+}
+
+.dos-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.dos-field label,
+.dos-field-inline label {
+  font-size: 13px;
+  color: var(--dos-cyan);
+  font-weight: 700;
+}
+
+.dos-input,
+.dos-select,
+.dos-textarea {
+  background: var(--dos-black);
+  color: var(--dos-white);
+  border: 1px solid var(--dos-white);
+  font-family: var(--dos-font);
+  font-size: 14px;
+  padding: 4px 8px;
+  outline: none;
+}
+
+.dos-input:focus,
+.dos-select:focus,
+.dos-textarea:focus {
+  border-color: var(--dos-yellow);
+  color: var(--dos-yellow);
+}
+
+.dos-input-green {
+  color: var(--dos-green);
+}
+
+.dos-btn {
+  display: inline-block;
+  background: var(--dos-blue-dark);
+  color: var(--dos-white);
+  border: 1px solid var(--dos-white);
+  font-family: var(--dos-font);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dos-btn:hover {
+  background: var(--dos-cyan);
+  color: var(--dos-black);
+}
+
+.dos-btn-primary {
+  background: var(--dos-black);
+  color: var(--dos-yellow);
+  border-color: var(--dos-yellow);
+}
+
+.dos-btn-primary:hover {
+  background: var(--dos-yellow);
+  color: var(--dos-black);
+}
+
+.dos-btn-danger {
+  background: var(--dos-red);
+  color: #ffffff;
+  border-color: #ff8888;
+}
+
+.dos-btn-danger:hover {
+  background: var(--dos-red-bright);
+  color: #000;
+}
+
+.dos-btn-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.dos-inline-group {
+  display: flex;
+  gap: 8px;
+}
+
+.dos-inline-group .dos-input {
+  flex: 1;
+}
+
+/* =========================================================
+   LEDGER STRIP & TABLES
+   ========================================================= */
+
+.dos-ledger-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  background: var(--dos-black);
+  border: 1px solid var(--dos-white);
+  padding: 5px 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.txt-green { color: var(--dos-green); }
+.txt-cyan { color: var(--dos-cyan); }
+.txt-yellow { color: var(--dos-yellow); }
+.txt-red { color: var(--dos-red-bright); }
+.txt-dim { color: var(--dos-gray); }
+
+.dos-table-wrap {
+  flex: 1;
+  border: 2px solid var(--dos-white);
+  overflow: auto;
+  background: var(--dos-blue);
+  min-height: 200px;
+}
+
+.dos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dos-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--dos-black);
+  color: var(--dos-cyan);
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 2px solid var(--dos-white);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.dos-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+
+.dos-table tbody tr:hover {
+  background: var(--dos-blue-bright);
+}
+
+.dos-table tbody tr.selected {
+  background: var(--dos-cyan);
+  color: var(--dos-black);
+  font-weight: 700;
+}
+
+.dos-table tbody tr.selected .txt-green,
+.dos-table tbody tr.selected .txt-cyan,
+.dos-table tbody tr.selected .txt-yellow,
+.dos-table tbody tr.selected .txt-dim {
+  color: var(--dos-black);
+}
+
+.dos-table td {
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.dos-table-compact td,
+.dos-table-compact th {
+  padding: 3px 6px;
+  font-size: 13px;
+}
+
+.col-chk { width: 32px; text-align: center; }
+.col-num { width: 42px; text-align: right; }
+.col-year { width: 58px; text-align: center; }
+.col-cond { width: 62px; text-align: center; }
+.col-forsale { width: 88px; text-align: right; white-space: nowrap; }
+.col-val, .col-cost { width: 104px; text-align: right; white-space: nowrap; }
+.col-sync { width: 56px; text-align: center; }
+
+.dos-empty {
+  text-align: center;
+  padding: 24px !important;
+  color: var(--dos-yellow);
+}
+
+/* =========================================================
+   RECORD DETAIL / FILE CARD
+   ========================================================= */
+
+.dos-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dos-detail-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dos-cover-frame {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border: 2px solid var(--dos-white);
+  background: var(--dos-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dos-cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dos-no-cover {
+  color: var(--dos-gray);
+  font-size: 12px;
+  text-align: center;
+}
+
+.dos-meta-list {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dos-meta-row {
+  display: flex;
+  gap: 6px;
+}
+
+.dos-meta-key {
+  color: var(--dos-cyan);
+  min-width: 92px;
+}
+
+.dos-tracklist {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+  background: var(--dos-blue-dark);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 8px;
+}
+
+.dos-track-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+  padding: 2px 0;
+}
+
+.dos-market-hero {
+  background: var(--dos-black);
+  border: 1px solid var(--dos-white);
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.dos-mkt-stat-label {
+  color: var(--dos-gray);
+  font-size: 11px;
+}
+
+.dos-mkt-stat-val {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dos-price-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.dos-price-cell {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 4px 6px;
+  text-align: center;
+  background: var(--dos-blue-dark);
+  font-size: 12px;
+}
+
+.dos-price-cell.active-cond {
+  border-color: var(--dos-yellow);
+  background: var(--dos-black);
+  color: var(--dos-yellow);
+  font-weight: 700;
+}
+
+.dos-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dos-form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.dos-mkt-search-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dos-mkt-search-bar .dos-input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dos-bulk-panel {
+  margin-bottom: 8px;
+  border-color: var(--dos-yellow);
+  background: var(--dos-blue-dark);
+}
+
+.dos-bulk-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.dos-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dos-cyan);
+  cursor: pointer;
+}
+
+.dos-form-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+/* =========================================================
+   TERMINAL LOG, PROGRESS BAR, REPORTS
+   ========================================================= */
+
+.dos-terminal-log {
+  margin-top: 12px;
+  background: var(--dos-black);
+  color: var(--dos-green);
+  border: 1px solid var(--dos-white);
+  padding: 10px;
+  min-height: 180px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.dos-progress-box {
+  margin-top: 14px;
+  background: var(--dos-black);
+  border: 1px solid var(--dos-white);
+  padding: 12px;
+}
+
+.dos-ascii-bar {
+  font-size: 16px;
+  color: var(--dos-green);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.dos-report-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.dos-kpi-card {
+  border: 2px solid var(--dos-white);
+  background: var(--dos-black);
+  padding: 8px 10px;
+}
+
+.dos-kpi-label {
+  font-size: 11px;
+  color: var(--dos-cyan);
+}
+
+.dos-kpi-value {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.dos-kpi-sub {
+  font-size: 11px;
+  color: var(--dos-gray);
+  margin-top: 2px;
+}
+
+.dos-settings-panel {
+  max-width: 720px;
+}
+
+.dos-flash {
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: var(--dos-black);
+  border: 1px solid var(--dos-yellow);
+  color: var(--dos-yellow);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================================
+   BOTTOM RED INSTRUCTION BAR
+   ========================================================= */
+
+.dos-footer-red {
+  flex-shrink: 0;
+  background: var(--dos-red);
+  color: #ffffff;
+  padding: 5px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 6px;
+  width: fit-content;
+  min-width: 68%;
+}
+
+/* =========================================================
+   RESPONSIVE FALLBACKS
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .dos-detail-grid,
+  .dos-form-grid-5,
+  .dos-bulk-grid,
+  .dos-form-row-3,
+  .dos-report-kpis {
+    grid-template-columns: 1fr;
+  }
+  .dos-menu-box {
+    min-width: 100%;
+  }
+  .dos-footer-red {
+    width: 100%;
+  }
+}

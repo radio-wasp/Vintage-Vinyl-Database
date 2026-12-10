@@ -1,0 +1,16 @@
+{
+  "name": "vintage-vinyl-database",
+  "version": "1.6.0",
+  "description": "Vintage Vinyl Database (VVD.EXE) — 1980s DOS-style Vinyl Record Store Database with two-way Discogs Collection Sync & Marketplace Valuation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

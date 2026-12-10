@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINTAGE VINYL RECORD SHOP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="crt-frame">
+    <!-- Classic Window Title Bar -->
+    <div class="dos-window-bar">
+      <div class="dos-window-title">
+        <span class="dos-icon">C:\</span> <span id="window-bar-title">VINTAGE VINYL RECORD SHOP</span>
+      </div>
+      <div class="dos-window-controls">
+        <button type="button" id="btn-f7-top" class="dos-win-btn" title="Return to Main Menu (F7)">F7:MENU</button>
+      </div>
+    </div>
+
+    <!-- Main DOS Blue Screen -->
+    <div class="dos-screen" id="dos-screen">
+      <!-- Top Full-Width Header Bar -->
+      <header class="dos-header-box">
+        <div class="dos-header-left" id="header-store-name">VINTAGE VINYL RECORD SHOP</div>
+        <div class="dos-header-right">
+          <span id="dos-clock">--/--/-- --:-- --</span>
+        </div>
+      </header>
+
+      <!-- Main Screen Content Area -->
+      <main class="dos-body" id="dos-body">
+
+        <!-- VIEW: LOGIN -->
+        <section id="view-login" class="dos-view hidden">
+          <div class="dos-banner-box">
+            <div class="dos-banner-inner">
+              <div class="dos-logo-slot" data-logo-slot>
+                <div class="dos-logo-placeholder">[ STORE LOGO — UPLOAD IN SYSTEM CONFIG ]</div>
+              </div>
+              <div class="dos-banner-sub">TERMINAL SECURITY ACCESS</div>
+            </div>
+          </div>
+
+          <div class="dos-login-box">
+            <div class="dos-box-title">SYSTEM LOGIN</div>
+            <p class="dos-text-center">ENTER OPERATOR ACCESS PASSWORD TO MOUNT VINYL.DAT</p>
+            <form id="login-form" class="dos-form-inline-center">
+              <label for="login-password">PASSWORD:</label>
+              <input type="password" id="login-password" class="dos-input dos-input-green" autocomplete="current-password" autofocus placeholder="••••••••">
+              <button type="submit" class="dos-btn dos-btn-primary">[ &lt;RETURN&gt; LOGIN ]</button>
+            </form>
+            <div id="login-error" class="dos-error-line hidden"></div>
+            <div class="dos-hint-dim">DEFAULT PASSWORD: vinyl123 (CHANGE IN OPTION 7)</div>
+          </div>
+        </section>
+
+        <!-- VIEW: STARTUP MENU -->
+        <section id="view-menu" class="dos-view hidden">
+          <div class="dos-banner-box">
+            <div class="dos-banner-inner">
+              <div class="dos-logo-slot" data-logo-slot>
+                <div class="dos-logo-placeholder">[ STORE LOGO — UPLOAD IN OPTION 7 ]</div>
+              </div>
+              <div class="dos-banner-sub">STARTUP MENU</div>
+            </div>
+          </div>
+
+          <div class="dos-menu-layout">
+            <!-- Left Info Box -->
+            <div class="dos-side-box">
+              <div>DATABASE</div>
+              <div>STATS</div>
+              <div class="dos-side-divider">--------</div>
+              <div class="dos-side-stat">RECS: <span id="menu-stat-recs">0</span></div>
+              <div class="dos-side-stat">VAL: <span id="menu-stat-val">$0</span></div>
+            </div>
+
+            <!-- Center Numbered Menu Box -->
+            <div class="dos-menu-box" id="startup-menu-list" role="menu">
+              <div class="dos-menu-item active" data-choice="1" data-view="query">
+                <span class="dos-menu-num">1</span> Query Vinyl Database (Collection)
+              </div>
+              <div class="dos-menu-item" data-choice="2" data-view="add">
+                <span class="dos-menu-num">2</span> Add / Catalog New Record (Discogs)
+              </div>
+              <div class="dos-menu-item" data-choice="3" data-view="sync">
+                <span class="dos-menu-num">3</span> Sync Collection from Discogs
+              </div>
+              <div class="dos-menu-item" data-choice="4" data-view="market">
+                <span class="dos-menu-num">4</span> Update Discogs Market Values
+              </div>
+              <div class="dos-menu-item" data-choice="5" data-view="report">
+                <span class="dos-menu-num">5</span> Valuation &amp; Inventory Report
+              </div>
+              <div class="dos-menu-item" data-choice="6" data-action="backup">
+                <span class="dos-menu-num">6</span> Backup All Data Files (BACKIT)
+              </div>
+              <div class="dos-menu-item" data-choice="7" data-view="settings">
+                <span class="dos-menu-num">7</span> System Configuration (Settings)
+              </div>
+              <div class="dos-menu-item" data-choice="8" data-action="logout">
+                <span class="dos-menu-num">8</span> Lock Terminal / Exit to Login
+              </div>
+            </div>
+
+            <!-- Right Shortcut Box -->
+            <button type="button" class="dos-side-box dos-side-btn" id="btn-side-query">
+              <div>OPEN CRATE</div>
+              <div>PRESS F1</div>
+              <div class="dos-side-divider">--------</div>
+              <div class="dos-side-stat" id="menu-discogs-badge">DISCOGS: --</div>
+            </button>
+          </div>
+
+          <div class="dos-choice-row">
+            <label for="menu-choice-input">Please Enter Your Choice:</label>
+            <input type="text" id="menu-choice-input" class="dos-choice-box" value="1" maxlength="1" aria-label="Menu choice">
+          </div>
+
+          <div id="menu-flash" class="dos-flash hidden"></div>
+        </section>
+
+        <!-- VIEW 1: QUERY VINYL DATABASE (COLLECTION TABLE) -->
+        <section id="view-query" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: QUERY VINYL DATABASE (VINYL.DAT) ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" data-nav="add">[F2 ADD RECORD]</button>
+              <button type="button" class="dos-btn" id="btn-toggle-bulk">[F3 BULK EDIT (0)]</button>
+              <button type="button" class="dos-btn" data-nav="market">[F4 UPDATE PRICES]</button>
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <div class="dos-toolbar">
+            <div class="dos-field-inline">
+              <label for="q-search">FIND:</label>
+              <input type="text" id="q-search" class="dos-input" placeholder="ARTIST, TITLE, LABEL, CAT#...">
+            </div>
+            <div class="dos-field-inline">
+              <label for="q-genre">GENRE:</label>
+              <select id="q-genre" class="dos-select">
+                <option value="">ALL GENRES</option>
+              </select>
+            </div>
+            <div class="dos-field-inline">
+              <label for="q-vinyl-type">FORMAT:</label>
+              <select id="q-vinyl-type" class="dos-select">
+                <option value="">ALL FORMATS</option>
+                <option value="LP / 33 1/3">LP / 33 1/3</option>
+                <option value="45 Single">45 SINGLE</option>
+                <option value="10&quot; Single">10" SINGLE</option>
+                <option value="12&quot; Single">12" SINGLE</option>
+                <option value="78 RPM">78 RPM</option>
+                <option value="Other">OTHER</option>
+              </select>
+            </div>
+            <div class="dos-field-inline">
+              <label for="q-status">STOCK:</label>
+              <select id="q-status" class="dos-select">
+                <option value="">ALL (NEW/USED)</option>
+                <option value="New">NEW</option>
+                <option value="Used">USED</option>
+              </select>
+            </div>
+            <div class="dos-field-inline">
+              <label for="q-cleaned">CLEANED:</label>
+              <select id="q-cleaned" class="dos-select">
+                <option value="">ALL</option>
+                <option value="Yes">YES</option>
+                <option value="No">NO</option>
+              </select>
+            </div>
+            <div class="dos-field-inline">
+              <label for="q-sort">SORT:</label>
+              <select id="q-sort" class="dos-select">
+                <option value="added_desc">RECENTLY ADDED</option>
+                <option value="artist_asc">ARTIST (A-Z)</option>
+                <option value="title_asc">TITLE (A-Z)</option>
+                <option value="year_asc">YEAR (OLDEST)</option>
+                <option value="year_desc">YEAR (NEWEST)</option>
+                <option value="value_desc">VALUE (HIGH-LOW)</option>
+                <option value="value_asc">VALUE (LOW-HIGH)</option>
+                <option value="for_sale_asc">RAREST (FEWEST FOR SALE)</option>
+                <option value="for_sale_desc">MOST AVAILABLE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dos-ledger-strip" id="query-ledger-strip">
+            <span>RECORDS: <strong id="strip-count">0</strong></span>
+            <span>EST. VALUE: <strong id="strip-value" class="txt-green">$0.00</strong></span>
+            <span>LOWEST MKT: <strong id="strip-lowest">$0.00</strong></span>
+            <span>COST PAID: <strong id="strip-cost">$0.00</strong></span>
+            <span>SALE TOTAL: <strong id="strip-sale" class="txt-yellow">$0.00</strong></span>
+            <span>MKT COPIES: <strong id="strip-forsale" class="txt-cyan">0</strong></span>
+          </div>
+
+          <!-- Collapsible Bulk Edit Panel -->
+          <form id="bulk-edit-panel" class="dos-panel dos-bulk-panel hidden">
+            <div class="dos-panel-title">
+              BULK EDIT — <span id="bulk-selected-count">0</span> RECORD(S) SELECTED
+              <span class="txt-dim" style="font-weight:400; margin-left:8px;">(LEAVE FIELDS ON "-- NO CHANGE --" TO KEEP EXISTING VALUES)</span>
+            </div>
+            <div class="dos-bulk-grid">
+              <div class="dos-field">
+                <label for="bulk-item-status">STOCK (NEW/USED):</label>
+                <select id="bulk-item-status" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="New">NEW</option>
+                  <option value="Used">USED</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-cleaned">CLEANED:</label>
+                <select id="bulk-cleaned" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="Yes">YES</option>
+                  <option value="No">NO</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-condition">MEDIA GRADE:</label>
+                <select id="bulk-condition" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="M">M (Mint)</option>
+                  <option value="NM">NM (Near Mint)</option>
+                  <option value="VG+">VG+</option>
+                  <option value="VG">VG</option>
+                  <option value="G+">G+</option>
+                  <option value="G">G</option>
+                  <option value="F">F</option>
+                  <option value="P">P</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-sleeve-condition">SLEEVE GRADE:</label>
+                <select id="bulk-sleeve-condition" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="M">M (Mint)</option>
+                  <option value="NM">NM (Near Mint)</option>
+                  <option value="VG+">VG+</option>
+                  <option value="VG">VG</option>
+                  <option value="G+">G+</option>
+                  <option value="G">G</option>
+                  <option value="F">F</option>
+                  <option value="P">P</option>
+                  <option value="Generic">GENERIC</option>
+                  <option value="None / Missing">NONE / MISSING</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-inner-missing">INNER MISSING:</label>
+                <select id="bulk-inner-missing" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="No">NO</option>
+                  <option value="Yes">YES</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-vinyl-type">DISC FORMAT:</label>
+                <select id="bulk-vinyl-type" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="LP / 33 1/3">LP / 33 1/3</option>
+                  <option value="45 Single">45 Single</option>
+                  <option value="10&quot; Single">10" Single</option>
+                  <option value="12&quot; Single">12" Single</option>
+                  <option value="78 RPM">78 RPM</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="dos-field">
+                <label for="bulk-cost">COST PAID ($):</label>
+                <input type="number" step="0.01" min="0" id="bulk-cost" class="dos-input" placeholder="NO CHANGE">
+              </div>
+              <div class="dos-field">
+                <label for="bulk-sale-price">SALE PRICE ($):</label>
+                <input type="number" step="0.01" min="0" id="bulk-sale-price" class="dos-input dos-input-green" placeholder="NO CHANGE">
+              </div>
+              <div class="dos-field">
+                <label for="bulk-rating">RATING (0-5):</label>
+                <select id="bulk-rating" class="dos-select">
+                  <option value="">-- NO CHANGE --</option>
+                  <option value="0">0 - UNRATED</option>
+                  <option value="1">1 - *</option>
+                  <option value="2">2 - **</option>
+                  <option value="3">3 - ***</option>
+                  <option value="4">4 - ****</option>
+                  <option value="5">5 - *****</option>
+                </select>
+              </div>
+            </div>
+            <div class="dos-btn-bar">
+              <button type="submit" class="dos-btn dos-btn-primary" id="btn-bulk-apply">[ APPLY BULK EDIT ]</button>
+              <button type="button" class="dos-btn" id="btn-bulk-select-all">[ SELECT ALL VISIBLE ]</button>
+              <button type="button" class="dos-btn" id="btn-bulk-clear">[ CLEAR SELECTION ]</button>
+              <label class="dos-check-label">
+                <input type="checkbox" id="bulk-sync-discogs"> PUSH GRADE/RATING TO DISCOGS
+              </label>
+              <button type="button" class="dos-btn" id="btn-bulk-close">[ CLOSE ]</button>
+              <span id="bulk-status-inline" class="txt-yellow"></span>
+            </div>
+          </form>
+
+          <div class="dos-table-wrap">
+            <table class="dos-table" id="collection-table">
+              <thead>
+                <tr>
+                  <th class="col-chk"><input type="checkbox" id="q-select-all-chk" title="Select all visible records"></th>
+                  <th class="col-num">#</th>
+                  <th class="col-artist">ARTIST</th>
+                  <th class="col-title">ALBUM TITLE</th>
+                  <th class="col-year">YEAR</th>
+                  <th class="col-cond">FMT</th>
+                  <th class="col-cond">TYPE</th>
+                  <th class="col-cond">CLN</th>
+                  <th class="col-cond">COND</th>
+                  <th class="col-forsale">FOR SALE</th>
+                  <th class="col-val">DISCOGS VAL</th>
+                  <th class="col-cost">COST PAID</th>
+                  <th class="col-cost">SALE PRICE</th>
+                  <th class="col-sync">SYNC</th>
+                </tr>
+              </thead>
+              <tbody id="collection-tbody">
+                <tr><td colspan="14" class="dos-empty">LOADING VINYL.DAT...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW: RECORD FILE CARD (DETAIL & EDIT) -->
+        <section id="view-detail" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title" id="detail-header-title">:: RECORD FILE CARD ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" id="btn-detail-refresh-mkt">[F5 REFRESH MARKET]</button>
+              <button type="button" class="dos-btn" id="btn-detail-sync">[F6 SYNC DISCOGS]</button>
+              <button type="button" class="dos-btn" id="btn-detail-back">[ESC BACK TO LIST]</button>
+            </div>
+          </div>
+
+          <div class="dos-detail-grid">
+            <!-- Left Column: Cover + Pressing Metadata -->
+            <div class="dos-panel">
+              <div class="dos-panel-title">PRESSING RECORD</div>
+              <div class="dos-detail-top">
+                <div class="dos-cover-frame" id="detail-cover-wrap">
+                  <div class="dos-no-cover">NO COVER<br>IMAGE</div>
+                </div>
+                <div class="dos-meta-list" id="detail-meta-list"></div>
+              </div>
+              <div class="dos-panel-title" style="margin-top:10px;">TRACKLIST</div>
+              <div class="dos-tracklist" id="detail-tracklist">NO TRACKLIST ON FILE.</div>
+            </div>
+
+            <!-- Right Column: Discogs Marketplace Valuation + Edit Fields -->
+            <div class="dos-panel">
+              <div class="dos-panel-title">DISCOGS MARKETPLACE VALUATION</div>
+              <div class="dos-market-hero" id="detail-market-hero"></div>
+
+              <div class="dos-panel-title" style="margin-top:10px;">PRICE GUIDE BY CONDITION</div>
+              <div class="dos-price-grid" id="detail-price-grid"></div>
+
+              <div class="dos-panel-title" style="margin-top:10px;">INVENTORY &amp; GRADING</div>
+              <form id="detail-edit-form" class="dos-edit-form">
+                <div class="dos-form-row-3">
+                  <div class="dos-field">
+                    <label for="edit-condition">MEDIA GRADE (SYNC):</label>
+                    <select id="edit-condition" class="dos-select">
+                      <option value="M">M (Mint)</option>
+                      <option value="NM">NM (Near Mint)</option>
+                      <option value="VG+">VG+ (Very Good Plus)</option>
+                      <option value="VG">VG (Very Good)</option>
+                      <option value="G+">G+ (Good Plus)</option>
+                      <option value="G">G (Good)</option>
+                      <option value="F">F (Fair)</option>
+                      <option value="P">P (Poor)</option>
+                    </select>
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-sleeve-condition">SLEEVE GRADE (SYNC):</label>
+                    <select id="edit-sleeve-condition" class="dos-select">
+                      <option value="M">M (Mint)</option>
+                      <option value="NM">NM (Near Mint)</option>
+                      <option value="VG+">VG+ (Very Good Plus)</option>
+                      <option value="VG">VG (Very Good)</option>
+                      <option value="G+">G+ (Good Plus)</option>
+                      <option value="G">G (Good)</option>
+                      <option value="F">F (Fair)</option>
+                      <option value="P">P (Poor)</option>
+                      <option value="Generic">GENERIC</option>
+                      <option value="None / Missing">NONE / MISSING</option>
+                    </select>
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-inner-missing">INNER SLEEVE MISSING:</label>
+                    <select id="edit-inner-missing" class="dos-select">
+                      <option value="No">NO</option>
+                      <option value="Yes">YES</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dos-form-row-3">
+                  <div class="dos-field">
+                    <label for="edit-cost">COST PAID ($ LOCAL):</label>
+                    <input type="number" step="0.01" min="0" id="edit-cost" class="dos-input" placeholder="0.00">
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-sale-price">SALE PRICE ($ LOCAL):</label>
+                    <input type="number" step="0.01" min="0" id="edit-sale-price" class="dos-input dos-input-green" placeholder="0.00">
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-year">RELEASE YEAR:</label>
+                    <input type="number" id="edit-year" class="dos-input" placeholder="1977">
+                  </div>
+                </div>
+                <div class="dos-form-row-3">
+                  <div class="dos-field">
+                    <label for="edit-item-status">STOCK (NEW / USED):</label>
+                    <select id="edit-item-status" class="dos-select">
+                      <option value="Used">USED</option>
+                      <option value="New">NEW</option>
+                    </select>
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-cleaned">CLEANED:</label>
+                    <select id="edit-cleaned" class="dos-select">
+                      <option value="No">NO</option>
+                      <option value="Yes">YES</option>
+                    </select>
+                  </div>
+                  <div class="dos-field">
+                    <label for="edit-rating">RATING 0-5 (SYNC):</label>
+                    <select id="edit-rating" class="dos-select">
+                      <option value="0">0 - UNRATED</option>
+                      <option value="1">1 - *</option>
+                      <option value="2">2 - **</option>
+                      <option value="3">3 - ***</option>
+                      <option value="4">4 - ****</option>
+                      <option value="5">5 - *****</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dos-field">
+                  <label for="edit-vinyl-type">DISC FORMAT / SPEED (AUTO-PULLED FROM DISCOGS):</label>
+                  <select id="edit-vinyl-type" class="dos-select">
+                    <option value="LP / 33 1/3">LP / 33 1/3</option>
+                    <option value="45 Single">45 Single</option>
+                    <option value="10&quot; Single">10" Single</option>
+                    <option value="12&quot; Single">12" Single</option>
+                    <option value="78 RPM">78 RPM</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="dos-field">
+                  <label for="edit-notes">STORE / PRESSING NOTES (SYNC):</label>
+                  <textarea id="edit-notes" class="dos-textarea" rows="3" placeholder="MATRIX RUNOUT, OBI STRIP, SLEEVE NOTES..."></textarea>
+                </div>
+                <div class="dos-btn-bar">
+                  <button type="submit" class="dos-btn dos-btn-primary">[F2 SAVE &amp; SYNC]</button>
+                  <a id="btn-detail-discogs-link" class="dos-btn" href="#" target="_blank" rel="noopener">[OPEN DISCOGS]</a>
+                  <button type="button" class="dos-btn dos-btn-danger" id="btn-detail-delete">[DEL DELETE]</button>
+                </div>
+              </form>
+              <div id="detail-status" class="dos-flash hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ADD / CATALOG NEW RECORD -->
+        <section id="view-add" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: CATALOG NEW RECORD — DISCOGS LOOKUP ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" data-nav="query">[F1 COLLECTION]</button>
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <form id="search-form" class="dos-panel">
+            <div class="dos-form-grid-5">
+              <div class="dos-field">
+                <label for="s-q">QUICK QUERY:</label>
+                <input type="text" id="s-q" class="dos-input" placeholder="FLEETWOOD MAC RUMOURS">
+              </div>
+              <div class="dos-field">
+                <label for="s-artist">ARTIST:</label>
+                <input type="text" id="s-artist" class="dos-input" placeholder="PINK FLOYD">
+              </div>
+              <div class="dos-field">
+                <label for="s-title">ALBUM TITLE:</label>
+                <input type="text" id="s-title" class="dos-input" placeholder="ANIMALS">
+              </div>
+              <div class="dos-field">
+                <label for="s-catno">CATALOG #:</label>
+                <input type="text" id="s-catno" class="dos-input" placeholder="BSK 3010">
+              </div>
+              <div class="dos-field">
+                <label for="s-barcode">BARCODE:</label>
+                <input type="text" id="s-barcode" class="dos-input" placeholder="075992731317">
+              </div>
+            </div>
+            <div class="dos-btn-bar">
+              <button type="submit" class="dos-btn dos-btn-primary" id="btn-search-submit">[ &lt;RETURN&gt; SEARCH DISCOGS ]</button>
+              <button type="button" class="dos-btn" id="btn-search-clear">[ CLEAR FORM ]</button>
+              <span id="search-status-inline" class="txt-yellow"></span>
+            </div>
+          </form>
+
+          <div class="dos-table-wrap" style="margin-top:8px;">
+            <table class="dos-table">
+              <thead>
+                <tr>
+                  <th>ARTIST</th>
+                  <th>TITLE</th>
+                  <th class="col-year">YEAR</th>
+                  <th>LABEL / CAT#</th>
+                  <th>COUNTRY</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="search-results-tbody">
+                <tr><td colspan="6" class="dos-empty">ENTER SEARCH CRITERIA ABOVE AND PRESS &lt;RETURN&gt;.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SYNC COLLECTION FROM DISCOGS -->
+        <section id="view-sync" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: TWO-WAY DISCOGS COLLECTION SYNC ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" data-nav="market">[OPTION 4: MARKET VALUES]</button>
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <div class="dos-panel">
+            <div class="dos-panel-title">PULL &amp; PUSH DISCOGS COLLECTION SYNC</div>
+            <p><strong>PULL:</strong> IMPORTS ALL RELEASES FROM YOUR DISCOGS ACCOUNT INTO LOCAL SQLITE, CACHES COVER ART, AND RETRIEVES OFFICIAL MIN/MEDIAN/MAX VALUATION.<br>
+            <strong>PUSH:</strong> SENDS UNSYNCED LOCAL RECORDS AND/OR MEDIA GRADE, SLEEVE GRADE, RATING, AND NOTES TO DISCOGS. (SALE PRICE, COST PAID, NEW/USED, CLEANED &amp; INNER SLEEVE STAY LOCAL.)</p>
+            <div class="dos-btn-bar">
+              <button type="button" class="dos-btn dos-btn-primary" id="btn-run-import">[ 1. PULL FROM DISCOGS ]</button>
+              <button type="button" class="dos-btn dos-btn-primary" id="btn-push-unsynced">[ 2. PUSH UNSYNCED TO DISCOGS ]</button>
+              <button type="button" class="dos-btn" id="btn-push-all">[ 3. PUSH ALL GRADES/NOTES TO DISCOGS ]</button>
+              <button type="button" class="dos-btn" data-nav="settings">[ CHECK TOKEN CONFIG ]</button>
+            </div>
+            <pre class="dos-terminal-log" id="sync-terminal-log">C:\VVD&gt; READY TO CONNECT TO API.DISCOGS.COM...</pre>
+          </div>
+        </section>
+
+        <!-- VIEW 4: UPDATE DISCOGS MARKET VALUES -->
+        <section id="view-market" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: DISCOGS MARKETPLACE VALUATION &amp; INVENTORY SYNC ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" data-nav="report">[OPTION 5: REPORT]</button>
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <div class="dos-panel">
+            <div class="dos-panel-title">BATCH MARKETPLACE SCANNER</div>
+            <p>QUERIES DISCOGS MARKETPLACE FOR EACH RECORD TO FETCH: (1) NUMBER OF COPIES CURRENTLY FOR SALE, (2) LOWEST MARKETPLACE PRICE, (3) CONDITION-BASED SUGGESTED VALUE (M THROUGH P), AND (4) MISSING TRACKLISTS. RATE-LIMITED AUTOMATICALLY TO RESPECT DISCOGS API QUOTAS.</p>
+            <div class="dos-btn-bar">
+              <button type="button" class="dos-btn dos-btn-primary" id="btn-market-missing">[ 1. UPDATE MISSING / NEW RECORDS ]</button>
+              <button type="button" class="dos-btn" id="btn-market-all">[ 2. FULL REFRESH ALL RECORDS ]</button>
+            </div>
+
+            <div class="dos-progress-box">
+              <div id="market-progress-bar" class="dos-ascii-bar">[░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%</div>
+              <div id="market-progress-detail" class="txt-cyan">STATUS: IDLE</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: VALUATION & INVENTORY REPORT -->
+        <section id="view-report" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: VALUATION &amp; INVENTORY LEDGER REPORT ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" id="btn-report-refresh">[F5 RECALCULATE]</button>
+              <button type="button" class="dos-btn" data-nav="market">[UPDATE MARKET VALUES]</button>
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <div class="dos-report-kpis" id="report-kpis"></div>
+
+          <!-- Discogs Marketplace Search inside Valuation & Inventory Report -->
+          <div class="dos-panel" style="margin-top:8px;">
+            <div class="dos-panel-title">SEARCH DISCOGS MARKETPLACE (LIVE PRICE &amp; AVAILABILITY LOOKUP)</div>
+            <form id="mkt-search-form" class="dos-mkt-search-bar">
+              <input type="text" id="mkt-q" class="dos-input" placeholder="SEARCH ARTIST, ALBUM, CAT#, OR BARCODE ON DISCOGS MARKETPLACE...">
+              <button type="submit" class="dos-btn dos-btn-primary">[ SEARCH MARKETPLACE ]</button>
+              <span id="mkt-search-status" class="txt-yellow"></span>
+            </form>
+            <div class="dos-table-wrap" style="margin-top:6px; max-height:240px; min-height:90px;">
+              <table class="dos-table dos-table-compact">
+                <thead>
+                  <tr>
+                    <th>ARTIST - TITLE</th>
+                    <th class="col-year">YEAR</th>
+                    <th>LABEL / CAT#</th>
+                    <th class="col-forsale">FOR SALE</th>
+                    <th class="col-val">LOWEST $</th>
+                    <th class="col-val">VG+ EST</th>
+                    <th>MARKETPLACE</th>
+                  </tr>
+                </thead>
+                <tbody id="mkt-search-tbody">
+                  <tr><td colspan="7" class="dos-empty">ENTER AN ALBUM, ARTIST, OR CAT# ABOVE TO CHECK LIVE DISCOGS MARKETPLACE LISTINGS.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dos-detail-grid" style="margin-top:8px;">
+            <div class="dos-panel">
+              <div class="dos-panel-title">TOP 10 MOST VALUABLE RECORDS</div>
+              <table class="dos-table dos-table-compact">
+                <thead>
+                  <tr>
+                    <th>ARTIST - TITLE</th>
+                    <th class="col-cond">COND</th>
+                    <th class="col-forsale">FOR SALE</th>
+                    <th class="col-val">VALUE</th>
+                  </tr>
+                </thead>
+                <tbody id="report-top-value"></tbody>
+              </table>
+            </div>
+
+            <div class="dos-panel">
+              <div class="dos-panel-title">TOP 10 RAREST (FEWEST ON DISCOGS MARKET)</div>
+              <table class="dos-table dos-table-compact">
+                <thead>
+                  <tr>
+                    <th>ARTIST - TITLE</th>
+                    <th class="col-year">YEAR</th>
+                    <th class="col-forsale">FOR SALE</th>
+                    <th class="col-val">VALUE</th>
+                  </tr>
+                </thead>
+                <tbody id="report-rarest"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: SYSTEM CONFIGURATION -->
+        <section id="view-settings" class="dos-view hidden">
+          <div class="dos-sub-header">
+            <span class="dos-cyan-title">:: SYSTEM CONFIGURATION (CONFIG.SYS) ::</span>
+            <div class="dos-sub-actions">
+              <button type="button" class="dos-btn" data-nav="menu">[F7 MAIN MENU]</button>
+            </div>
+          </div>
+
+          <form id="settings-form" class="dos-panel dos-settings-panel">
+            <div class="dos-field">
+              <label for="cfg-store-name">STORE / TERMINAL HEADER NAME:</label>
+              <input type="text" id="cfg-store-name" class="dos-input" placeholder="VINTAGE VINYL RECORD SHOP">
+            </div>
+            <div class="dos-field">
+              <label for="cfg-logo-file">STORE LOGO IMAGE (DISPLAYED ON STARTUP MENU &amp; LOGIN):</label>
+              <div class="dos-logo-upload-row">
+                <div class="dos-logo-preview" id="cfg-logo-preview">
+                  <span class="txt-dim">NO LOGO</span>
+                </div>
+                <div class="dos-logo-upload-controls">
+                  <input type="file" id="cfg-logo-file" class="dos-input" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml">
+                  <div class="dos-btn-bar" style="margin-top:6px;">
+                    <button type="button" class="dos-btn dos-btn-primary" id="btn-upload-logo">[ UPLOAD LOGO ]</button>
+                    <button type="button" class="dos-btn dos-btn-danger" id="btn-remove-logo">[ REMOVE LOGO ]</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dos-field">
+              <label for="cfg-discogs-token">DISCOGS PERSONAL ACCESS TOKEN:</label>
+              <div class="dos-inline-group">
+                <input type="text" id="cfg-discogs-token" class="dos-input" placeholder="PASTE TOKEN FROM DISCOGS.COM/SETTINGS/DEVELOPERS">
+                <button type="button" class="dos-btn" id="btn-test-discogs">[ TEST TOKEN ]</button>
+              </div>
+              <div class="dos-hint-dim" id="cfg-discogs-user">ACCOUNT: NOT CONNECTED</div>
+            </div>
+            <div class="dos-form-row-2">
+              <div class="dos-field">
+                <label for="cfg-folder-id">DISCOGS COLLECTION FOLDER ID:</label>
+                <input type="text" id="cfg-folder-id" class="dos-input" value="1">
+              </div>
+              <div class="dos-field">
+                <label for="cfg-currency">MARKETPLACE CURRENCY:</label>
+                <select id="cfg-currency" class="dos-select">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                  <option value="JPY">JPY (¥)</option>
+                </select>
+              </div>
+            </div>
+            <div class="dos-field">
+              <label for="cfg-password">CHANGE TERMINAL PASSWORD (LEAVE BLANK TO KEEP):</label>
+              <input type="password" id="cfg-password" class="dos-input" placeholder="NEW PASSWORD">
+            </div>
+            <div class="dos-btn-bar">
+              <button type="submit" class="dos-btn dos-btn-primary">[ F2 SAVE CONFIGURATION ]</button>
+            </div>
+            <div id="settings-status" class="dos-flash hidden"></div>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- Bottom Red Instruction Bar -->
+      <footer class="dos-footer-red" id="dos-footer-red">
+        <div id="footer-line-1">Use UP or DOWN ARROW to select option, then &lt;RETURN&gt;</div>
+        <div id="footer-line-2">Press &lt;ESCAPE&gt; to return to previous menu</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  vintage-vinyl-database:
+    build: .
+    container_name: vintage-vinyl-database
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - APP_PASSWORD=${APP_PASSWORD:-vinyl123}
+      - SESSION_SECRET=${SESSION_SECRET:-change-this-secret-in-prod}
+      - DISCOGS_TOKEN=${DISCOGS_TOKEN:-}
+      - DISCOGS_CURRENCY=${DISCOGS_CURRENCY:-USD}
+      - DATA_DIR=/app/data
+      - PORT=3000
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
