@@ -4,6 +4,25 @@ An authentic 1980s/90s MS-DOS blue-screen record store database built for vinyl 
 
 ---
 
+## Screenshots
+
+### Startup Menu
+![Vintage Vinyl Database Startup Menu](docs/screenshots/startup-menu.png)
+
+### Query Vinyl Database (Collection Table & Filters)
+![Query Vinyl Database](docs/screenshots/collection-query.png)
+
+### Record File Card (Valuation, Condition Price Guide & Tracklist)
+![Record File Card](docs/screenshots/record-file-card.png)
+
+### Valuation & Inventory Ledger Report + Live Discogs Marketplace Search
+![Valuation & Inventory Report](docs/screenshots/valuation-report.png)
+
+### System Configuration (Store Name, Logo Upload & Discogs Token)
+![System Configuration](docs/screenshots/system-config.png)
+
+---
+
 ## Features
 
 ### 1. Authentic 1980s/90s DOS Blue-Screen TUI
@@ -110,6 +129,8 @@ Vintagevinyldatabase/
 ├── package.json             # Express, better-sqlite3, cookie-parser, dotenv
 ├── README.md                # This file
 ├── CHANGELOG.md             # Version history (v1.0.0 – v1.10.0)
+├── docs/
+│   └── screenshots/         # UI screenshots referenced in README.md
 ├── public/
 │   ├── index.html           # DOS TUI screens and forms
 │   ├── styles.css           # 1980s DOS blue-screen styling
